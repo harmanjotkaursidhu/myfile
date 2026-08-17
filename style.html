@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <title>Pick Your Outfit 💕</title>
+ 
+    <link rel="stylesheet" href="style.css">
+</head>
+ 
+<body>
+ 
+    <div class="container">
+ 
+        <div class="card">
+ 
+            <div class="emoji">🥰👗</div>
+ 
+            <h1>What should I wear? 💕</h1>
+ 
+            <p class="subtitle">
+                dress up your little baby ✨
+            </p>
+ 
+            <div class="style-options">
+ 
+                <!-- FORMAL -->
+ 
+                <button
+                    type="button"
+                    onclick="chooseStyle('formal')"
+                >
+                    <span class="button-emoji">👔</span>
+                    <span>Formal</span>
+                </button>
+ 
+ 
+                <!-- EVERYDAY -->
+ 
+                <button
+                    type="button"
+                    onclick="chooseStyle('everyday')"
+                >
+                    <span class="button-emoji">👕</span>
+                    <span>Everyday</span>
+                </button>
+ 
+ 
+                <!-- COMFY -->
+ 
+                <button
+                    type="button"
+                    onclick="chooseStyle('comfy')"
+                >
+                    <span class="button-emoji">🧸</span>
+                    <span>Comfy</span>
+                </button>
+ 
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+ 
+    <script>
+ 
+        function chooseStyle(style) {
+ 
+            localStorage.setItem(
+                "chosenStyle",
+                style
+            );
+ 
+            window.location.href =
+                "thankyou.html";
+        }
+ 
+    </script>
+ 
+</body>
+ 
+</html>

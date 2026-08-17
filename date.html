@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <title>Pick Our Date 💕</title>
+ 
+    <link rel="stylesheet" href="style.css">
+</head>
+ 
+<body>
+ 
+    <div class="container">
+ 
+        <div class="card">
+ 
+            <div class="emoji">🥰📅</div>
+ 
+            <h1>Pick Our Date 💕</h1>
+ 
+            <p class="subtitle">
+                Choose the day and time for our little date ✨
+            </p>
+ 
+            <div class="date-picker">
+ 
+                <label for="date">
+                    📅 Pick a day
+                </label>
+ 
+                <input
+                    type="date"
+                    id="date"
+                >
+ 
+            </div>
+ 
+            <div class="time-picker">
+ 
+                <label for="time">
+                    ⏰ Pick a time
+                </label>
+ 
+                <input
+                    type="time"
+                    id="time"
+                >
+ 
+            </div>
+ 
+            <button
+                id="continueBtn"
+                class="finish-button"
+                type="button"
+            >
+                Continue 💕
+            </button>
+ 
+            <div
+                id="selectedMessage"
+                class="selected-message"
+            ></div>
+ 
+        </div>
+ 
+    </div>
+ 
+ 
+    <script>
+ 
+        const dateInput =
+            document.getElementById("date");
+ 
+        const timeInput =
+            document.getElementById("time");
+ 
+        const continueBtn =
+            document.getElementById("continueBtn");
+ 
+        const selectedMessage =
+            document.getElementById("selectedMessage");
+ 
+ 
+        continueBtn.addEventListener("click", function () {
+ 
+            if (
+                dateInput.value === "" ||
+                timeInput.value === ""
+            ) {
+ 
+                selectedMessage.textContent =
+                    "Please choose a date and time first 🥺💕";
+ 
+                return;
+            }
+ 
+ 
+            localStorage.setItem(
+                "chosenDate",
+                dateInput.value
+            );
+ 
+            localStorage.setItem(
+                "chosenTime",
+                timeInput.value
+            );
+ 
+ 
+            selectedMessage.textContent =
+                "Perfect! 🥰💕";
+ 
+ 
+            setTimeout(function () {
+ 
+                window.location.href =
+                    "style.html";
+ 
+            }, 500);
+ 
+        });
+ 
+    </script>
+ 
+</body>
+ 
+</html>
