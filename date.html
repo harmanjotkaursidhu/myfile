@@ -24,6 +24,9 @@
                 Choose the day and time for our little date ✨
             </p>
  
+ 
+            <!-- DATE -->
+ 
             <div class="date-picker">
  
                 <label for="date">
@@ -33,9 +36,13 @@
                 <input
                     type="date"
                     id="date"
+                    name="date"
                 >
  
             </div>
+ 
+ 
+            <!-- TIME -->
  
             <div class="time-picker">
  
@@ -46,9 +53,13 @@
                 <input
                     type="time"
                     id="time"
+                    name="time"
                 >
  
             </div>
+ 
+ 
+            <!-- CONTINUE -->
  
             <button
                 id="continueBtn"
@@ -57,6 +68,9 @@
             >
                 Continue 💕
             </button>
+ 
+ 
+            <!-- MESSAGE -->
  
             <div
                 id="selectedMessage"
@@ -85,9 +99,11 @@
  
         continueBtn.addEventListener("click", function () {
  
+            /* Check that both are selected */
+ 
             if (
-                dateInput.value === "" ||
-                timeInput.value === ""
+                !dateInput.value ||
+                !timeInput.value
             ) {
  
                 selectedMessage.textContent =
@@ -96,6 +112,8 @@
                 return;
             }
  
+ 
+            /* Save the choices */
  
             localStorage.setItem(
                 "chosenDate",
@@ -108,9 +126,13 @@
             );
  
  
+            /* Cute confirmation */
+ 
             selectedMessage.textContent =
                 "Perfect! 🥰💕";
  
+ 
+            /* Go to style page */
  
             setTimeout(function () {
  

@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
  
-    /* ================================
+    /* =========================================
        YES BUTTON
        index.html → date.html
-    ================================= */
+    ========================================= */
  
     const yesBtn = document.getElementById("yesBtn");
  
@@ -14,11 +14,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
  
  
-    /* ================================
+    /* =========================================
        NO BUTTON
        MAX X = 300
        MAX Y = 300
-    ================================= */
+    ========================================= */
  
     const noBtn = document.getElementById("noBtn");
  
@@ -50,104 +50,92 @@ document.addEventListener("DOMContentLoaded", function () {
     }
  
  
-    /* ================================
-       DATE + TIME
+    /* =========================================
+       DATE + TIME PAGE
        date.html → style.html
-    ================================= */
+    ========================================= */
  
-    const dateInput = document.getElementById("date");
-    const timeInput = document.getElementById("time");
-    const continueBtn = document.getElementById("continueBtn");
-    const selectedMessage = document.getElementById("selectedMessage");
+    const dateInput =
+        document.getElementById("date");
  
-    if (dateInput && timeInput && continueBtn) {
+    const timeInput =
+        document.getElementById("time");
  
-        continueBtn.addEventListener("click", function () {
+    const continueBtn =
+        document.getElementById("continueBtn");
  
-            const selectedDate = dateInput.value;
-            const selectedTime = timeInput.value;
+    const selectedMessage =
+        document.getElementById("selectedMessage");
  
-            if (!selectedDate || !selectedTime) {
  
-                if (selectedMessage) {
-                    selectedMessage.textContent =
-                        "Please choose both a day and time 🥺💕";
+    if (
+        dateInput &&
+        timeInput &&
+        continueBtn
+    ) {
+ 
+        continueBtn.addEventListener(
+            "click",
+            function () {
+ 
+                const selectedDate =
+                    dateInput.value;
+ 
+                const selectedTime =
+                    timeInput.value;
+ 
+ 
+                if (
+                    !selectedDate ||
+                    !selectedTime
+                ) {
+ 
+                    if (selectedMessage) {
+ 
+                        selectedMessage.textContent =
+                            "Please choose both a date and time 🥺💕";
+ 
+                    }
+ 
+                    return;
                 }
  
-                return;
+ 
+                /* Save date */
+ 
+                localStorage.setItem(
+                    "chosenDate",
+                    selectedDate
+                );
+ 
+ 
+                /* Save time */
+ 
+                localStorage.setItem(
+                    "chosenTime",
+                    selectedTime
+                );
+ 
+ 
+                if (selectedMessage) {
+ 
+                    selectedMessage.textContent =
+                        "Perfect! 🥰💕";
+ 
+                }
+ 
+ 
+                /* Go to style page */
+ 
+                setTimeout(function () {
+ 
+                    window.location.href =
+                        "style.html";
+ 
+                }, 500);
+ 
             }
- 
-            localStorage.setItem(
-                "chosenDate",
-                selectedDate
-            );
- 
-            localStorage.setItem(
-                "chosenTime",
-                selectedTime
-            );
- 
-            if (selectedMessage) {
-                selectedMessage.textContent =
-                    "Perfect! 🥰💕";
-            }
- 
-            setTimeout(function () {
-                window.location.href = "style.html";
-            }, 700);
-        });
-    }
- 
- 
-    /* ================================
-       STYLE PAGE
-       style.html → thankyou.html
-    ================================= */
- 
-    const styleButtons =
-        document.querySelectorAll(".style-options button");
- 
-    styleButtons.forEach(function (button, index) {
- 
-        button.addEventListener("click", function () {
- 
-            let chosenStyle = "";
- 
-            if (index === 0) {
-                chosenStyle = "formal";
-            }
- 
-            if (index === 1) {
-                chosenStyle = "everyday";
-            }
- 
-            if (index === 2) {
-                chosenStyle = "comfy";
-            }
- 
-            localStorage.setItem(
-                "chosenStyle",
-                chosenStyle
-            );
- 
-            window.location.href = "thankyou.html";
-        });
-    });
- 
- 
-    /* ================================
-       FINISH BUTTON
-    ================================= */
- 
-    const finishBtn =
-        document.getElementById("finishBtn");
- 
-    if (finishBtn) {
- 
-        finishBtn.addEventListener("click", function () {
-            window.location.href = "thankyou.html";
-        });
- 
+        );
     }
  
 });

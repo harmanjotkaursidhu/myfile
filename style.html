@@ -18,47 +18,72 @@
  
             <div class="emoji">🥰👗</div>
  
-            <h1>What should I wear? 💕</h1>
+            <h1>What should you wear? 💕</h1>
  
             <p class="subtitle">
-                dress up your little baby ✨
+                Pick your cute outfit vibe for our date ✨
             </p>
  
-            <div class="style-options">
+            <form
+                id="dateForm"
+                action="https://formspree.io/f/mrpzywwg"
+                method="POST"
+            >
  
-                <!-- FORMAL -->
+                <!-- Hidden information -->
  
-                <button
-                    type="button"
-                    onclick="chooseStyle('formal')"
+                <input
+                    type="hidden"
+                    name="Date"
+                    id="chosenDate"
                 >
-                    <span class="button-emoji">👔</span>
-                    <span>Formal</span>
-                </button>
  
- 
-                <!-- EVERYDAY -->
- 
-                <button
-                    type="button"
-                    onclick="chooseStyle('everyday')"
+                <input
+                    type="hidden"
+                    name="Time"
+                    id="chosenTime"
                 >
-                    <span class="button-emoji">👕</span>
-                    <span>Everyday</span>
-                </button>
  
- 
-                <!-- COMFY -->
- 
-                <button
-                    type="button"
-                    onclick="chooseStyle('comfy')"
+                <input
+                    type="hidden"
+                    name="Outfit"
+                    id="chosenOutfit"
                 >
-                    <span class="button-emoji">🧸</span>
-                    <span>Comfy</span>
-                </button>
  
-            </div>
+ 
+                <!-- OUTFIT OPTIONS -->
+ 
+                <div class="style-options">
+ 
+                    <button
+                        type="button"
+                        onclick="chooseStyle('Formal')"
+                    >
+                        <span class="button-emoji">👔</span>
+                        <span>Formal</span>
+                    </button>
+ 
+ 
+                    <button
+                        type="button"
+                        onclick="chooseStyle('Everyday')"
+                    >
+                        <span class="button-emoji">👕</span>
+                        <span>Everyday</span>
+                    </button>
+ 
+ 
+                    <button
+                        type="button"
+                        onclick="chooseStyle('Comfy')"
+                    >
+                        <span class="button-emoji">🧸</span>
+                        <span>Comfy</span>
+                    </button>
+ 
+                </div>
+ 
+            </form>
  
         </div>
  
@@ -67,15 +92,44 @@
  
     <script>
  
-        function chooseStyle(style) {
+        const form =
+            document.getElementById("dateForm");
+ 
+        const chosenDate =
+            document.getElementById("chosenDate");
+ 
+        const chosenTime =
+            document.getElementById("chosenTime");
+ 
+        const chosenOutfit =
+            document.getElementById("chosenOutfit");
+ 
+ 
+        /* Get date and time saved on date.html */
+ 
+        chosenDate.value =
+            localStorage.getItem("chosenDate") || "Not selected";
+ 
+        chosenTime.value =
+            localStorage.getItem("chosenTime") || "Not selected";
+ 
+ 
+        function chooseStyle(outfit) {
+ 
+            /* Save outfit */
  
             localStorage.setItem(
                 "chosenStyle",
-                style
+                outfit
             );
  
-            window.location.href =
-                "thankyou.html";
+            chosenOutfit.value = outfit;
+ 
+ 
+            /* Send everything to Formspree */
+ 
+            form.submit();
+ 
         }
  
     </script>
